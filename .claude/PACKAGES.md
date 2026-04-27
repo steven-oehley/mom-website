@@ -28,22 +28,22 @@
     "react-dom": "^19.0.0",
     "next": "^15.0.0",
     "@next/third-parties": "^15.0.0",
-    
+
     "typescript": "^5.3.3",
     "@types/node": "^20.10.4",
     "@types/react": "^18.2.45",
     "@types/react-dom": "^18.2.18",
-    
+
     "@prisma/client": "^5.7.0",
     "prisma": "^5.7.0",
-    
+
     "better-auth": "^0.10.0",
     "@better-auth/prisma": "^0.10.0",
-    
+
     "zod": "^3.22.4",
     "react-hook-form": "^7.48.0",
     "@hookform/resolvers": "^3.3.4",
-    
+
     "@radix-ui/react-dialog": "^1.1.1",
     "@radix-ui/react-dropdown-menu": "^2.0.6",
     "@radix-ui/react-form": "^0.0.8",
@@ -53,25 +53,25 @@
     "@radix-ui/react-separator": "^1.0.3",
     "@radix-ui/react-slot": "^2.0.2",
     "@radix-ui/react-toast": "^1.1.5",
-    
+
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.0.0",
     "tailwind-merge": "^2.2.2",
     "tailwindcss-animate": "^1.0.7",
-    
+
     "shadcn-ui": "^0.8.0",
     "lucide-react": "^0.294.0",
-    
+
     "date-fns": "^2.30.0",
     "react-calendar": "^4.2.1",
     "react-big-calendar": "^1.8.5",
     "@types/react-big-calendar": "^1.8.9",
-    
+
     "google-auth-library": "^9.4.1",
     "googleapis": "^118.0.0",
-    
+
     "resend": "^3.0.0",
-    
+
     "axios": "^1.6.5",
     "dotenv": "^16.3.1",
     "next-safe-action": "^7.3.0"
@@ -80,25 +80,25 @@
     "autoprefixer": "^10.4.16",
     "postcss": "^8.4.32",
     "tailwindcss": "^3.4.1",
-    
+
     "prettier": "^3.1.1",
     "eslint": "^8.56.0",
     "eslint-config-next": "^15.0.0",
     "@typescript-eslint/eslint-plugin": "^6.15.0",
     "@typescript-eslint/parser": "^6.15.0",
-    
+
     "vitest": "^1.0.4",
     "@vitest/ui": "^1.0.4",
     "@testing-library/react": "^14.1.2",
     "@testing-library/jest-dom": "^6.1.5",
     "jsdom": "^23.0.1",
-    
+
     "husky": "^8.0.3",
     "lint-staged": "^15.2.2",
-    
+
     "@types/jest": "^29.5.11",
     "ts-node": "^10.9.2",
-    
+
     "@next/bundle-analyzer": "^15.0.0"
   }
 }
@@ -110,83 +110,83 @@
 
 ### Core Framework & Runtime
 
-| Package | Version | Purpose |
-|---------|---------|---------|
-| `next` | ^15.0.0 | React framework with app router, server components, API routes, built-in optimization |
-| `react` | ^19.0.0 | UI library with hooks, server components, concurrent features |
-| `react-dom` | ^19.0.0 | DOM rendering for React |
-| `typescript` | ^5.3.3 | Static type checking, better DX, catch errors at compile time |
+| Package      | Version | Purpose                                                                               |
+| ------------ | ------- | ------------------------------------------------------------------------------------- |
+| `next`       | ^15.0.0 | React framework with app router, server components, API routes, built-in optimization |
+| `react`      | ^19.0.0 | UI library with hooks, server components, concurrent features                         |
+| `react-dom`  | ^19.0.0 | DOM rendering for React                                                               |
+| `typescript` | ^5.3.3  | Static type checking, better DX, catch errors at compile time                         |
 
 ### Database & ORM
 
-| Package | Version | Purpose |
-|---------|---------|---------|
-| `@prisma/client` | ^5.7.0 | Database client for querying (runtime) |
-| `prisma` | ^5.7.0 | Prisma CLI for migrations, studio, schema management |
+| Package          | Version | Purpose                                              |
+| ---------------- | ------- | ---------------------------------------------------- |
+| `@prisma/client` | ^5.7.0  | Database client for querying (runtime)               |
+| `prisma`         | ^5.7.0  | Prisma CLI for migrations, studio, schema management |
 
 ### Authentication
 
-| Package | Version | Purpose |
-|---------|---------|---------|
-| `better-auth` | ^0.10.0 | Simple auth library with email/password and OAuth2 support |
-| `@better-auth/prisma` | ^0.10.0 | Prisma adapter for Better Auth |
+| Package               | Version | Purpose                                                    |
+| --------------------- | ------- | ---------------------------------------------------------- |
+| `better-auth`         | ^0.10.0 | Simple auth library with email/password and OAuth2 support |
+| `@better-auth/prisma` | ^0.10.0 | Prisma adapter for Better Auth                             |
 
 ### Form & Validation
 
-| Package | Version | Purpose |
-|---------|---------|---------|
-| `react-hook-form` | ^7.48.0 | Efficient form handling with minimal re-renders |
-| `zod` | ^3.22.4 | TypeScript-first schema validation (runtime + types) |
-| `@hookform/resolvers` | ^3.3.4 | Integrates Zod with React Hook Form |
+| Package               | Version | Purpose                                              |
+| --------------------- | ------- | ---------------------------------------------------- |
+| `react-hook-form`     | ^7.48.0 | Efficient form handling with minimal re-renders      |
+| `zod`                 | ^3.22.4 | TypeScript-first schema validation (runtime + types) |
+| `@hookform/resolvers` | ^3.3.4  | Integrates Zod with React Hook Form                  |
 
 ### UI Components
 
-| Package | Version | Purpose |
-|---------|---------|---------|
-| `shadcn-ui` | ^0.8.0 | Copy-paste component library built on Radix UI + Tailwind |
-| `lucide-react` | ^0.294.0 | Beautiful, lightweight SVG icons as React components |
-| `@radix-ui/*` | Latest | Headless UI primitives (Dialog, Dropdown, Form, Label, etc.) |
-| `class-variance-authority` | ^0.7.0 | CSS class composition for component variants |
-| `clsx` | ^2.0.0 | Utility for conditional className strings |
-| `tailwind-merge` | ^2.2.2 | Merge Tailwind classes without conflicts |
+| Package                    | Version  | Purpose                                                      |
+| -------------------------- | -------- | ------------------------------------------------------------ |
+| `shadcn-ui`                | ^0.8.0   | Copy-paste component library built on Radix UI + Tailwind    |
+| `lucide-react`             | ^0.294.0 | Beautiful, lightweight SVG icons as React components         |
+| `@radix-ui/*`              | Latest   | Headless UI primitives (Dialog, Dropdown, Form, Label, etc.) |
+| `class-variance-authority` | ^0.7.0   | CSS class composition for component variants                 |
+| `clsx`                     | ^2.0.0   | Utility for conditional className strings                    |
+| `tailwind-merge`           | ^2.2.2   | Merge Tailwind classes without conflicts                     |
 
 ### Styling
 
-| Package | Version | Purpose |
-|---------|---------|---------|
-| `tailwindcss` | ^3.4.1 | Utility-first CSS framework |
-| `autoprefixer` | ^10.4.16 | PostCSS plugin for vendor prefixes |
-| `postcss` | ^8.4.32 | CSS transformation tool |
-| `tailwindcss-animate` | ^1.0.7 | Pre-built Tailwind animations |
+| Package               | Version  | Purpose                            |
+| --------------------- | -------- | ---------------------------------- |
+| `tailwindcss`         | ^3.4.1   | Utility-first CSS framework        |
+| `autoprefixer`        | ^10.4.16 | PostCSS plugin for vendor prefixes |
+| `postcss`             | ^8.4.32  | CSS transformation tool            |
+| `tailwindcss-animate` | ^1.0.7   | Pre-built Tailwind animations      |
 
 ### Calendar & Date Handling
 
-| Package | Version | Purpose |
-|---------|---------|---------|
-| `date-fns` | ^2.30.0 | Modern date utility library (timezone handling, formatting) |
-| `react-calendar` | ^4.2.1 | Lightweight calendar component for date selection |
-| `react-big-calendar` | ^1.8.5 | Full-featured calendar component for viewing/editing events |
+| Package              | Version | Purpose                                                     |
+| -------------------- | ------- | ----------------------------------------------------------- |
+| `date-fns`           | ^2.30.0 | Modern date utility library (timezone handling, formatting) |
+| `react-calendar`     | ^4.2.1  | Lightweight calendar component for date selection           |
+| `react-big-calendar` | ^1.8.5  | Full-featured calendar component for viewing/editing events |
 
 ### Google APIs
 
-| Package | Version | Purpose |
-|---------|---------|---------|
-| `googleapis` | ^118.0.0 | Official Google API client library |
-| `google-auth-library` | ^9.4.1 | Google authentication helpers (OAuth2, JWT) |
+| Package               | Version  | Purpose                                     |
+| --------------------- | -------- | ------------------------------------------- |
+| `googleapis`          | ^118.0.0 | Official Google API client library          |
+| `google-auth-library` | ^9.4.1   | Google authentication helpers (OAuth2, JWT) |
 
 ### Email
 
-| Package | Version | Purpose |
-|---------|---------|---------|
-| `resend` | ^3.0.0 | Transactional email service with React component support |
+| Package  | Version | Purpose                                                  |
+| -------- | ------- | -------------------------------------------------------- |
+| `resend` | ^3.0.0  | Transactional email service with React component support |
 
 ### Utilities
 
-| Package | Version | Purpose |
-|---------|---------|---------|
-| `axios` | ^1.6.5 | HTTP client for making API requests |
-| `dotenv` | ^16.3.1 | Load environment variables from .env file |
-| `next-safe-action` | ^7.3.0 | Type-safe server actions with error handling |
+| Package            | Version | Purpose                                      |
+| ------------------ | ------- | -------------------------------------------- |
+| `axios`            | ^1.6.5  | HTTP client for making API requests          |
+| `dotenv`           | ^16.3.1 | Load environment variables from .env file    |
+| `next-safe-action` | ^7.3.0  | Type-safe server actions with error handling |
 
 ---
 
@@ -194,43 +194,44 @@
 
 ### Linting & Formatting
 
-| Package | Version | Purpose |
-|---------|---------|---------|
-| `eslint` | ^8.56.0 | JavaScript linter for code quality |
-| `eslint-config-next` | ^15.0.0 | ESLint config optimized for Next.js |
-| `@typescript-eslint/parser` | ^6.15.0 | Parse TypeScript for ESLint |
-| `@typescript-eslint/eslint-plugin` | ^6.15.0 | ESLint rules for TypeScript |
-| `prettier` | ^3.1.1 | Code formatter for consistent style |
+| Package                            | Version | Purpose                             |
+| ---------------------------------- | ------- | ----------------------------------- |
+| `eslint`                           | ^8.56.0 | JavaScript linter for code quality  |
+| `eslint-config-next`               | ^15.0.0 | ESLint config optimized for Next.js |
+| `@typescript-eslint/parser`        | ^6.15.0 | Parse TypeScript for ESLint         |
+| `@typescript-eslint/eslint-plugin` | ^6.15.0 | ESLint rules for TypeScript         |
+| `prettier`                         | ^3.1.1  | Code formatter for consistent style |
 
 ### Testing
 
-| Package | Version | Purpose |
-|---------|---------|---------|
-| `vitest` | ^1.0.4 | Fast unit test framework (Vite-native) |
-| `@vitest/ui` | ^1.0.4 | Visual UI for test results |
-| `@testing-library/react` | ^14.1.2 | Test utilities for React components |
-| `@testing-library/jest-dom` | ^6.1.5 | Custom matchers for DOM testing |
-| `jsdom` | ^23.0.1 | JavaScript DOM implementation for testing |
+| Package                     | Version | Purpose                                   |
+| --------------------------- | ------- | ----------------------------------------- |
+| `vitest`                    | ^1.0.4  | Fast unit test framework (Vite-native)    |
+| `@vitest/ui`                | ^1.0.4  | Visual UI for test results                |
+| `@testing-library/react`    | ^14.1.2 | Test utilities for React components       |
+| `@testing-library/jest-dom` | ^6.1.5  | Custom matchers for DOM testing           |
+| `jsdom`                     | ^23.0.1 | JavaScript DOM implementation for testing |
 
 ### Pre-commit Hooks
 
-| Package | Version | Purpose |
-|---------|---------|---------|
-| `husky` | ^8.0.3 | Git hooks framework |
+| Package       | Version | Purpose                                   |
+| ------------- | ------- | ----------------------------------------- |
+| `husky`       | ^8.0.3  | Git hooks framework                       |
 | `lint-staged` | ^15.2.2 | Run scripts on staged files before commit |
 
 ### Utilities
 
-| Package | Version | Purpose |
-|---------|---------|---------|
-| `ts-node` | ^10.9.2 | Run TypeScript files directly (for seed scripts) |
-| `@next/bundle-analyzer` | ^15.0.0 | Analyze Next.js bundle size |
+| Package                 | Version | Purpose                                          |
+| ----------------------- | ------- | ------------------------------------------------ |
+| `ts-node`               | ^10.9.2 | Run TypeScript files directly (for seed scripts) |
+| `@next/bundle-analyzer` | ^15.0.0 | Analyze Next.js bundle size                      |
 
 ---
 
 ## Installation & Setup
 
 ### 1. Initialize Project
+
 ```bash
 npx create-next-app@latest therapist-booking \
   --typescript \
@@ -242,6 +243,7 @@ cd therapist-booking
 ```
 
 ### 2. Install Additional Dependencies
+
 ```bash
 npm install better-auth @better-auth/prisma zod react-hook-form @hookform/resolvers
 npm install shadcn-ui lucide-react date-fns react-calendar react-big-calendar
@@ -250,12 +252,14 @@ npm install -D husky lint-staged vitest @testing-library/react
 ```
 
 ### 3. Setup Husky Pre-commit Hooks
+
 ```bash
 npx husky install
 npx husky add .husky/pre-commit "npx lint-staged"
 ```
 
 ### 4. Create .lintstagedrc.json
+
 ```json
 {
   "*.{ts,tsx}": ["eslint --fix", "prettier --write"],
@@ -264,6 +268,7 @@ npx husky add .husky/pre-commit "npx lint-staged"
 ```
 
 ### 5. Initialize Prisma
+
 ```bash
 npx prisma init
 ```
@@ -306,15 +311,15 @@ npm install
 
 ### Why NOT include certain popular packages:
 
-| Package | Why Not | Recommendation |
-|---------|---------|-----------------|
-| NextAuth.js | Better Auth is simpler for this use case | Better Auth |
-| Redux | React hooks and context are enough | React Context |
-| Chakra UI | shadcn/ui is more lightweight and customizable | shadcn/ui |
-| Moment.js | date-fns is smaller and modular | date-fns |
-| Firebase | PostgreSQL + Prisma gives better control | Postgres |
-| Socket.io | Webhooks and polling are sufficient for MVP | REST + Webhooks |
-| GraphQL | REST API routes are simpler to start | REST API |
+| Package     | Why Not                                        | Recommendation  |
+| ----------- | ---------------------------------------------- | --------------- |
+| NextAuth.js | Better Auth is simpler for this use case       | Better Auth     |
+| Redux       | React hooks and context are enough             | React Context   |
+| Chakra UI   | shadcn/ui is more lightweight and customizable | shadcn/ui       |
+| Moment.js   | date-fns is smaller and modular                | date-fns        |
+| Firebase    | PostgreSQL + Prisma gives better control       | Postgres        |
+| Socket.io   | Webhooks and polling are sufficient for MVP    | REST + Webhooks |
+| GraphQL     | REST API routes are simpler to start           | REST API        |
 
 ---
 
@@ -335,7 +340,7 @@ import { sendEmail } from '@/lib/resend';
 import type { Booking } from '@/types/booking';
 
 // 4. Component or default export
-export default function BookingPage() { }
+export default function BookingPage() {}
 ```
 
 ---
@@ -343,11 +348,13 @@ export default function BookingPage() { }
 ## Performance Considerations
 
 ### Bundle Size Goals
+
 - **Initial JS**: < 100KB (gzipped)
 - **CSS**: < 20KB (gzipped)
 - **Total page**: < 250KB initial, < 500KB total
 
 ### Monitoring
+
 ```bash
 # Analyze bundle
 npm run build
@@ -358,6 +365,7 @@ npx next-stats
 ```
 
 ### Optimizations Included
+
 - ✅ Code splitting (Next.js automatic)
 - ✅ Image optimization (next/image)
 - ✅ CSS optimization (Tailwind PurgeCSS)
@@ -369,6 +377,7 @@ npx next-stats
 ## Security Considerations
 
 ### Package Security
+
 ```bash
 # Audit dependencies
 npm audit
@@ -382,6 +391,7 @@ npm audit fix --force # (only if necessary)
 ```
 
 ### Critical Packages to Keep Updated
+
 1. **Prisma** - Database security
 2. **Better Auth** - Authentication/authorization
 3. **Next.js** - Security patches
@@ -392,6 +402,7 @@ npm audit fix --force # (only if necessary)
 ## Export & Usage Examples
 
 ### Using Server Actions
+
 ```typescript
 // lib/actions/bookings.ts - Define
 export async function createBooking(formData: FormData) {
@@ -412,6 +423,7 @@ export default function BookingPage() {
 ```
 
 ### Using Prisma Client
+
 ```typescript
 // lib/db.ts - Initialize
 export const db = new PrismaClient();
@@ -423,6 +435,7 @@ const therapist = await db.therapist.findUnique({
 ```
 
 ### Using Zod Validation
+
 ```typescript
 import { z } from 'zod';
 
@@ -440,6 +453,7 @@ const parsed = bookingSchema.parse(data);
 ## Troubleshooting Dependencies
 
 ### Issue: Type errors after installation
+
 ```bash
 # Regenerate types
 npx prisma generate
@@ -447,6 +461,7 @@ npm run type-check
 ```
 
 ### Issue: ESLint not working
+
 ```bash
 # Clear cache and reinstall
 rm -rf node_modules .next
@@ -455,12 +470,14 @@ npx eslint --init
 ```
 
 ### Issue: Prisma migration fails
+
 ```bash
 # Reset database (development only!)
 npx prisma migrate reset
 ```
 
 ### Issue: Import errors in components
+
 ```bash
 # Check tsconfig.json paths are correct
 # Ensure @/ is aliased to src/
@@ -471,6 +488,7 @@ npx prisma migrate reset
 ## Recommended Extensions (for development)
 
 ### VS Code Extensions
+
 - ESLint
 - Prettier - Code formatter
 - Tailwind CSS IntelliSense
@@ -478,6 +496,7 @@ npx prisma migrate reset
 - Thunder Client or REST Client (for API testing)
 
 ### Browser Extensions
+
 - React Developer Tools
 - Redux DevTools (if added later)
 
@@ -486,6 +505,7 @@ npx prisma migrate reset
 ## Next.js Specific Configuration
 
 ### next.config.js
+
 ```javascript
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -518,6 +538,7 @@ module.exports = nextConfig;
 ```
 
 ### tsconfig.json Paths
+
 ```json
 {
   "compilerOptions": {

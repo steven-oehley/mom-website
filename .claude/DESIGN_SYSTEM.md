@@ -3,81 +3,62 @@
 ## Color Palette
 
 ### Primary Colors (Core Brand)
+
 Update these in `tailwind.config.ts` for your specific brand:
 
 ```css
 /* Current - Healthcare Blue (Trust & Calm) */
---primary-50: #eff6ff
---primary-100: #dbeafe
---primary-200: #bfdbfe
---primary-300: #93c5fd
---primary-400: #60a5fa
---primary-500: #3b82f6    /* Main CTA Button */
---primary-600: #2563eb    /* Hover State */
---primary-700: #1d4ed8
---primary-800: #1e40af
---primary-900: #1e3a8a
-
-/* Recommendation for South African health service */
-/* Consider using: Teal (#0d9488) or Deep Green (#059669) */
-/* These convey: Trust, Growth, Healing */
+--primary-50: #eff6ff --primary-100: #dbeafe --primary-200: #bfdbfe
+  --primary-300: #93c5fd --primary-400: #60a5fa --primary-500: #3b82f6
+  /* Main CTA Button */ --primary-600: #2563eb /* Hover State */
+  --primary-700: #1d4ed8 --primary-800: #1e40af --primary-900: #1e3a8a
+  /* Recommendation for South African health service */
+  /* Consider using: Teal (#0d9488) or Deep Green (#059669) */
+  /* These convey: Trust, Growth, Healing */;
 ```
 
 ### Secondary Colors (Actions & States)
 
 **Success** (Confirmation, Booking Complete)
+
 ```css
---success-50: #f0fdf4
---success-500: #22c55e
---success-600: #16a34a
---success-700: #15803d
+--success-50: #f0fdf4 --success-500: #22c55e --success-600: #16a34a
+  --success-700: #15803d;
 ```
 
 **Warning** (Alerts, Session Reminders)
+
 ```css
---warning-50: #fffbeb
---warning-500: #eab308
---warning-600: #ca8a04
---warning-700: #a16207
+--warning-50: #fffbeb --warning-500: #eab308 --warning-600: #ca8a04
+  --warning-700: #a16207;
 ```
 
 **Danger** (Cancellation, Errors)
+
 ```css
---danger-50: #fef2f2
---danger-500: #ef4444
---danger-600: #dc2626
---danger-700: #b91c1c
+--danger-50: #fef2f2 --danger-500: #ef4444 --danger-600: #dc2626
+  --danger-700: #b91c1c;
 ```
 
 ### Neutral Colors (Typography & Backgrounds)
 
 ```css
---gray-50: #f9fafb    /* Very light background */
---gray-100: #f3f4f6   /* Cards, sections */
---gray-200: #e5e7eb   /* Borders, dividers */
---gray-300: #d1d5db
---gray-400: #9ca3af
---gray-500: #6b7280   /* Secondary text */
---gray-600: #4b5563   /* Primary text (dark mode) */
---gray-700: #374151   /* Primary text (light mode) */
---gray-800: #1f2937
---gray-900: #111827   /* Dark background */
+--gray-50: #f9fafb /* Very light background */ --gray-100: #f3f4f6
+  /* Cards, sections */ --gray-200: #e5e7eb /* Borders, dividers */
+  --gray-300: #d1d5db --gray-400: #9ca3af --gray-500: #6b7280
+  /* Secondary text */ --gray-600: #4b5563 /* Primary text (dark mode) */
+  --gray-700: #374151 /* Primary text (light mode) */ --gray-800: #1f2937
+  --gray-900: #111827 /* Dark background */;
 ```
 
 ### Semantic Colors (South Africa specific)
 
 ```css
 /* Gold/Amber - Success/Achievement */
---accent-gold: #f59e0b
-
-/* Teal - Trust/Healing (Good for healthcare) */
---accent-teal: #0d9488
-
-/* Purple - Professional/Trustworthy */
---accent-purple: #8b5cf6
-
-/* Coral - Warm, approachable (good for CTAs) */
---accent-coral: #f97316
+--accent-gold: #f59e0b /* Teal - Trust/Healing (Good for healthcare) */
+  --accent-teal: #0d9488 /* Purple - Professional/Trustworthy */
+  --accent-purple: #8b5cf6 /* Coral - Warm, approachable (good for CTAs) */
+  --accent-coral: #f97316;
 ```
 
 ### Recommended Color Combination for Therapist Booking
@@ -91,6 +72,7 @@ Accent: #f59e0b (Amber - Important actions)
 ```
 
 **Why these colors for SA therapists?**
+
 - Blue = Professional, trustworthy (healthcare standard)
 - Teal = Growth, healing, recovery
 - No harsh reds (soften to orange/coral for friendliness)
@@ -139,10 +121,12 @@ const config: Config = {
 
 ```css
 /* Primary Font - Clean, Professional */
---font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+--font-sans:
+  -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
+  Arial, sans-serif;
 
 /* Serif Font - For hero/landing (optional) */
---font-serif: Georgia, Cambria, "Times New Roman", serif;
+--font-serif: Georgia, Cambria, 'Times New Roman', serif;
 
 /* Monospace Font - For code/technical info */
 --font-mono: Menlo, Monaco, Courier New, monospace;
@@ -151,6 +135,7 @@ const config: Config = {
 ### Font Sizes & Weights
 
 **Heading Hierarchy**
+
 ```css
 h1: 2.25rem (36px)  | font-weight: 700 | line-height: 1.2 | letter-spacing: -0.02em
 h2: 1.875rem (30px) | font-weight: 700 | line-height: 1.3 | letter-spacing: -0.01em
@@ -161,6 +146,7 @@ h6: 1rem (16px)     | font-weight: 600 | line-height: 1.5
 ```
 
 **Body Text**
+
 ```css
 Body Large:  1rem (16px)     | font-weight: 400 | line-height: 1.6
 Body:        0.95rem (15px)  | font-weight: 400 | line-height: 1.5
@@ -202,6 +188,7 @@ Caption:     0.75rem (12px)  | font-weight: 400 | line-height: 1.4 | opacity: 0.
 ```
 
 ### Padding Defaults
+
 ```css
 Button:       0.75rem (12px) vertical × 1rem (16px) horizontal
 Input:        0.75rem (12px) vertical × 1rem (16px) horizontal
@@ -211,6 +198,7 @@ Container:    max-width: 1280px (xl), centered with 1.5rem margin
 ```
 
 ### Gap & Margin
+
 ```css
 Component gap:      0.75rem (12px)
 Section gap:        1.5rem (24px)
@@ -225,6 +213,7 @@ Horizontal spacing: 1.5rem (24px)
 ### Buttons
 
 **Primary Button** (Main CTA)
+
 ```css
 Background: bg-primary-600 (blue)
 Text: text-white
@@ -238,6 +227,7 @@ Shadow: shadow-md on hover
 ```
 
 **Secondary Button** (Alternative)
+
 ```css
 Background: bg-gray-200
 Text: text-gray-900
@@ -247,6 +237,7 @@ Hover: bg-gray-300
 ```
 
 **Tertiary Button** (Minimal)
+
 ```css
 Background: transparent
 Text: text-primary-600
@@ -256,6 +247,7 @@ Underline: on hover
 ```
 
 **Danger Button** (Delete/Cancel)
+
 ```css
 Background: bg-red-600
 Text: text-white
@@ -265,6 +257,7 @@ Hover: bg-red-700
 ### Forms
 
 **Input Field**
+
 ```css
 Border: 1px solid border-gray-300
 Border-radius: rounded-lg (8px)
@@ -276,6 +269,7 @@ Disabled: bg-gray-100, cursor-not-allowed, opacity-50
 ```
 
 **Label**
+
 ```css
 Font-weight: font-semibold
 Font-size: text-sm (14px)
@@ -284,6 +278,7 @@ Margin-bottom: mb-2
 ```
 
 **Error State**
+
 ```css
 Border: border-red-500
 Ring: ring-2 ring-red-200
@@ -294,6 +289,7 @@ Icon: Red warning icon
 ### Cards
 
 **Standard Card**
+
 ```css
 Background: bg-white (light) / bg-gray-800 (dark)
 Border: border-1 border-gray-200
@@ -304,6 +300,7 @@ Hover: shadow-md (slight elevation)
 ```
 
 **Session Card** (Example)
+
 ```css
 Background: bg-white
 Border: left-4 border-primary-600
@@ -326,6 +323,7 @@ Close button: Top-right, icon-only
 ### Alerts/Toast
 
 **Success Toast**
+
 ```css
 Background: bg-success-50
 Border-left: 4px solid success-500
@@ -334,6 +332,7 @@ Text: text-gray-900
 ```
 
 **Error Toast**
+
 ```css
 Background: bg-danger-50
 Border-left: 4px solid danger-500
@@ -344,6 +343,7 @@ Text: text-danger-900
 ### Navigation
 
 **Header**
+
 ```css
 Background: bg-white
 Border-bottom: border-b border-gray-200
@@ -356,6 +356,7 @@ Sticky: position-sticky top-0 z-40
 ```
 
 **Sidebar** (Dashboard)
+
 ```css
 Background: bg-gray-50
 Border-right: border-r border-gray-200
@@ -373,6 +374,7 @@ Hover: bg-gray-100
 ### Required Image Assets
 
 #### Logo & Branding
+
 - [ ] **Logo.svg** (primary)
   - Size: 200x50px minimum
   - Format: SVG (scalable)
@@ -391,6 +393,7 @@ Hover: bg-gray-100
   - Tool: https://favicon.io/
 
 #### Homepage Hero
+
 - [ ] **Hero Image / Illustration**
   - Size: 1600x900px (16:9)
   - Format: WebP + JPEG fallback
@@ -400,6 +403,7 @@ Hover: bg-gray-100
   - Keywords: "therapist talking to patient", "professional consultation"
 
 #### Feature Images (Optional for MVP)
+
 - [ ] **Calendar Icon** (animated or static)
   - Size: 200x200px
   - Subject: Calendar booking
@@ -416,6 +420,7 @@ Hover: bg-gray-100
   - Format: SVG
 
 #### User Avatars
+
 - [ ] **Default Avatar (Placeholder)**
   - Size: 64x64px, 128x128px
   - Format: SVG or PNG
@@ -423,6 +428,7 @@ Hover: bg-gray-100
   - Tool: https://avatars.dicebear.com/
 
 #### OG Image (Social Media Preview)
+
 - [ ] **og-image.png**
   - Size: 1200x630px
   - Format: PNG
@@ -433,6 +439,7 @@ Hover: bg-gray-100
 ### Image Sourcing Strategy
 
 **For MVP (Next 2 weeks)**
+
 ```
 Hero Image:         Unsplash (free, high quality)
 Icons:              Lucide React (already in dependencies)
@@ -441,6 +448,7 @@ Logo:               Fiverr (budget: R300-800)
 ```
 
 **For Phase 2 (After launch)**
+
 ```
 Custom Illustration: Fiverr or Midjourney
 Professional Photography: Local SA photographer
@@ -468,17 +476,20 @@ export function HeroSection() {
 ```
 
 **File Size Targets:**
+
 - Hero image: < 150KB
 - Card images: < 50KB
 - Icons: < 10KB
 - Avatar: < 20KB
 
 **Formats:**
+
 - Use WebP with fallback to JPEG
 - Use SVG for logos and icons
 - Use PNG only for transparency
 
 **Compression Tools:**
+
 - TinyPNG: https://tinypng.com/
 - ImageOptim: https://imageoptim.com/
 - Squoosh: https://squoosh.app/
@@ -539,12 +550,14 @@ Dark Mode:
 ## Accessibility (A11y)
 
 ### Color Contrast
+
 - **WCAG AA**: Minimum 4.5:1 for text, 3:1 for UI components
 - **WCAG AAA**: 7:1 for text, 4.5:1 for UI components
 
 Check contrast: https://webaim.org/resources/contrastchecker/
 
 ### Color Combinations to Test
+
 ```
 ✓ Blue (primary-600) on white: 8.5:1 ✓ WCAG AAA
 ✓ White text on blue: 11.2:1 ✓ WCAG AAA
@@ -554,6 +567,7 @@ Check contrast: https://webaim.org/resources/contrastchecker/
 ```
 
 ### Icons & Decorative Elements
+
 - Icons with text: Use text color (contrast inherited)
 - Icon-only buttons: Ensure 44x44px minimum touch target
 - Decorative icons: Don't add extra ariaLabel
@@ -630,24 +644,36 @@ Easing:
 
 ```css
 /* Button hover */
-transition: bg-color 150ms ease-out, shadow 150ms ease-out;
+transition:
+  bg-color 150ms ease-out,
+  shadow 150ms ease-out;
 
 /* Modal entrance */
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 animation: fadeIn 300ms ease-out;
 
 /* Skeleton loading */
 @keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
 }
 animation: pulse 2s ease-in-out infinite;
 ```
 
 ### Avoid
+
 - Excessive animations on page load
 - Animations longer than 500ms (feels sluggish)
 - Motion that conflicts with prefers-reduced-motion
@@ -662,11 +688,17 @@ animation: pulse 2s ease-in-out infinite;
 All components from shadcn/ui are pre-configured. Import and use:
 
 ```typescript
-import { Button } from "@/components/ui/button"
-import { Dialog, DialogContent, DialogHeader } from "@/components/ui/dialog"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Select, SelectContent, SelectItem, SelectValue, SelectTrigger } from "@/components/ui/select"
+import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogHeader } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectValue,
+  SelectTrigger,
+} from '@/components/ui/select';
 ```
 
 ### Custom Component Template
@@ -704,21 +736,25 @@ export function SessionCard({ title, date, status, onJoin }: SessionCardProps) {
 ## Design Decisions for SA Market
 
 ### Colors
+
 - **Primary Blue**: International standard for healthcare + trust
 - **Warm accent tones**: Friendly, approachable (important for therapist context)
 - **High contrast**: Account for varied screen brightness/outdoor viewing
 
 ### Typography
+
 - **Sans-serif only**: Better readability on mobile (critical in SA where mobile-first)
 - **Larger base font size**: 16px default (accommodates older users, better accessibility)
 - **Generous line-height**: 1.6 for body text (improves readability)
 
 ### Spacing
+
 - **Generous padding**: South African UX preference for "breathing room"
 - **Clear section separation**: Reduce cognitive load
 - **Mobile-first layout**: Most SA users access via mobile
 
 ### Imagery
+
 - **Diverse representation**: Show therapists and clients of various backgrounds
 - **Local context**: Use imagery that resonates with SA audience
 - **Professional but warm**: Not sterile, not overly casual
@@ -728,27 +764,32 @@ export function SessionCard({ title, date, status, onJoin }: SessionCardProps) {
 ## Design Tools
 
 **For Design/Mockups:**
+
 - Figma (free tier sufficient)
 - Adobe XD
 - Penpot (open source)
 
 **For Icons:**
+
 - Lucide (already included)
 - Feather Icons
 - Heroicons
 
 **For Illustrations:**
+
 - Unsplash
 - Pexels
 - Illustrations.co
 - Midjourney (paid, for custom)
 
 **For Color Picker:**
+
 - Coolors.co
 - Adobe Color Wheel
 - Color Hunt
 
 **For Accessibility:**
+
 - WebAIM Contrast Checker
 - WAVE Browser Extension
 - axe DevTools

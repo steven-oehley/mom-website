@@ -150,6 +150,7 @@ therapist-booking/
 ## Code Patterns & Conventions
 
 ### 1. File Naming
+
 - **Components**: PascalCase (e.g., `BookingForm.tsx`)
 - **Pages**: lowercase with kebab-case or PascalCase in folders (Next.js convention)
 - **Utils/helpers**: camelCase (e.g., `calculateAvailableSlots.ts`)
@@ -157,6 +158,7 @@ therapist-booking/
 - **Constants**: UPPER_SNAKE_CASE (e.g., `TIMEZONES.ts`)
 
 ### 2. Component Structure
+
 ```typescript
 // Always export the component at the bottom
 // Use 'use client' at the top if it's a client component
@@ -186,6 +188,7 @@ export default BookingForm;
 ```
 
 ### 3. Server Actions Pattern
+
 ```typescript
 // lib/actions/bookings.ts
 'use server';
@@ -198,11 +201,11 @@ export async function createBooking(formData: FormData) {
   try {
     // 1. Validate input
     const parsed = createBookingSchema.parse(Object.fromEntries(formData));
-    
+
     // 2. Check auth/permissions
     const session = await auth();
     if (!session?.user) throw new Error('Unauthorized');
-    
+
     // 3. Database operation
     const booking = await db.session.create({
       data: {
@@ -212,11 +215,11 @@ export async function createBooking(formData: FormData) {
         endTime: parsed.endTime,
       },
     });
-    
+
     // 4. Side effects (emails, integrations)
     await sendBookingConfirmation(booking);
     await createGoogleCalendarEvent(booking);
-    
+
     // 5. Return result
     return { success: true, bookingId: booking.id };
   } catch (error) {
@@ -226,6 +229,7 @@ export async function createBooking(formData: FormData) {
 ```
 
 ### 4. API Route Pattern (when server actions aren't enough)
+
 ```typescript
 // app/api/payments/webhook/route.ts
 import { NextRequest, NextResponse } from 'next/server';
@@ -234,14 +238,18 @@ import { verifyPolarWebhook } from '@/lib/polar';
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    
+
     // Verify webhook signature
-    const isValid = await verifyPolarWebhook(body, req.headers.get('x-webhook-signature'));
-    if (!isValid) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    
+    const isValid = await verifyPolarWebhook(
+      body,
+      req.headers.get('x-webhook-signature'),
+    );
+    if (!isValid)
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+
     // Process webhook
     await handlePaymentCompleted(body);
-    
+
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error('Webhook error:', error);
@@ -251,6 +259,7 @@ export async function POST(req: NextRequest) {
 ```
 
 ### 5. Protected Routes (Middleware)
+
 ```typescript
 // middleware.ts
 import { NextRequest, NextResponse } from 'next/server';
@@ -258,14 +267,14 @@ import { auth } from '@/lib/auth';
 
 export async function middleware(req: NextRequest) {
   const session = await auth();
-  
+
   // Protect dashboard routes
   if (req.nextUrl.pathname.startsWith('/dashboard')) {
     if (!session?.user) {
       return NextResponse.redirect(new URL('/signin', req.url));
     }
   }
-  
+
   return NextResponse.next();
 }
 
@@ -275,27 +284,33 @@ export const config = {
 ```
 
 ### 6. Zod Validation Pattern
+
 ```typescript
 // lib/validations/booking.ts
 import { z } from 'zod';
 
-export const createBookingSchema = z.object({
-  therapistId: z.string().cuid('Invalid therapist'),
-  patientEmail: z.string().email('Invalid email'),
-  patientName: z.string().min(2).max(100),
-  patientPhone: z.string().optional(),
-  startTime: z.coerce.date().refine(d => d > new Date(), 'Date must be in future'),
-  endTime: z.coerce.date(),
-  notes: z.string().max(500).optional(),
-}).refine(data => data.endTime > data.startTime, {
-  message: 'End time must be after start time',
-  path: ['endTime'],
-});
+export const createBookingSchema = z
+  .object({
+    therapistId: z.string().cuid('Invalid therapist'),
+    patientEmail: z.string().email('Invalid email'),
+    patientName: z.string().min(2).max(100),
+    patientPhone: z.string().optional(),
+    startTime: z.coerce
+      .date()
+      .refine((d) => d > new Date(), 'Date must be in future'),
+    endTime: z.coerce.date(),
+    notes: z.string().max(500).optional(),
+  })
+  .refine((data) => data.endTime > data.startTime, {
+    message: 'End time must be after start time',
+    path: ['endTime'],
+  });
 
 export type CreateBooking = z.infer<typeof createBookingSchema>;
 ```
 
 ### 7. Type Safety Pattern
+
 ```typescript
 // types/booking.ts
 import { Session } from '@prisma/client';
@@ -319,13 +334,14 @@ export type AvailableSlot = {
 ```
 
 ### 8. Error Handling Pattern
+
 ```typescript
 // Always use custom error class for consistency
 class TherapistBookingError extends Error {
   constructor(
     public code: string,
     message: string,
-    public statusCode: number = 400
+    public statusCode: number = 400,
   ) {
     super(message);
     this.name = 'TherapistBookingError';
@@ -336,23 +352,24 @@ class TherapistBookingError extends Error {
 throw new TherapistBookingError(
   'BOOKING_CONFLICT',
   'Time slot already booked',
-  409
+  409,
 );
 ```
 
 ### 9. Async Data Fetching (Server Components)
+
 ```typescript
 // app/(dashboard)/sessions/page.tsx
 async function SessionsPage() {
   // Server component - fetch data directly
   const session = await auth();
-  
+
   const sessions = await db.session.findMany({
     where: { therapistId: session.user.id },
     include: { patient: true },
     orderBy: { startTime: 'asc' },
   });
-  
+
   return <SessionsList sessions={sessions} />;
 }
 ```
@@ -379,7 +396,12 @@ export const auth = betterAuth({
         id: 'google',
         clientId: process.env.GOOGLE_CLIENT_ID,
         clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-        scopes: ['openid', 'profile', 'email', 'https://www.googleapis.com/auth/calendar'],
+        scopes: [
+          'openid',
+          'profile',
+          'email',
+          'https://www.googleapis.com/auth/calendar',
+        ],
       },
     ],
   },
@@ -394,6 +416,7 @@ export const auth = betterAuth({
 ## Styling Approach
 
 ### Color System (Tailwind + Custom)
+
 - **Primary**: Blue-600 for buttons and CTAs
 - **Secondary**: Gray-600 for secondary actions
 - **Success**: Green-600 for confirmations
@@ -402,12 +425,14 @@ export const auth = betterAuth({
 - **Background**: White (light mode), Dark gray (dark mode)
 
 ### Component Styling
+
 - Use shadcn/ui components where possible
 - Extend with Tailwind utility classes
 - Create custom CSS modules for complex layouts
 - Keep component-scoped styles minimal
 
 ### Responsive Design
+
 - Mobile-first approach
 - Breakpoints: sm (640px), md (768px), lg (1024px), xl (1280px)
 - Test on common devices (iPhone, iPad, Desktop)
@@ -417,6 +442,7 @@ export const auth = betterAuth({
 ## Testing Strategy
 
 ### Unit Tests (Vitest)
+
 ```typescript
 // lib/__tests__/calculateAvailableSlots.test.ts
 import { describe, it, expect } from 'vitest';
@@ -427,7 +453,7 @@ describe('calculateAvailableSlots', () => {
     const slots = calculateAvailableSlots(
       new Date('2024-01-15'),
       '09:00',
-      '17:00'
+      '17:00',
     );
     expect(slots.length).toBeGreaterThan(0);
   });
@@ -435,11 +461,13 @@ describe('calculateAvailableSlots', () => {
 ```
 
 ### Integration Tests
+
 - Booking flow (select time → enter info → confirm)
 - Payment flow (checkout → webhook → status update)
 - Email sending (send → verify delivery)
 
 ### Manual Testing Checklist
+
 - [ ] Therapist signup & profile setup
 - [ ] Google Calendar connection
 - [ ] Set availability
@@ -453,18 +481,21 @@ describe('calculateAvailableSlots', () => {
 ## Performance & Optimization
 
 ### Image Optimization
+
 - Use `next/image` for all images
 - Provide multiple sizes for responsive images
 - Lazy load below-the-fold images
 - Use WebP format where possible
 
 ### Data Fetching
+
 - Use server components for data fetching when possible
 - Implement pagination for lists (bookings, sessions)
 - Cache static data with `unstable_cache`
 - Revalidate tags appropriately
 
 ### Bundle Size
+
 - Code split large pages
 - Lazy load heavy libraries (date-pickers, maps)
 - Monitor bundle size with `@next/bundle-analyzer`
@@ -474,12 +505,10 @@ describe('calculateAvailableSlots', () => {
 ## ESLint & Code Quality
 
 ### ESLint Rules
+
 ```json
 {
-  "extends": [
-    "next/core-web-vitals",
-    "next/typescript"
-  ],
+  "extends": ["next/core-web-vitals", "next/typescript"],
   "rules": {
     "react/jsx-no-undef": "error",
     "no-unused-vars": "warn",
@@ -491,6 +520,7 @@ describe('calculateAvailableSlots', () => {
 ```
 
 ### Prettier Format
+
 ```json
 {
   "semi": true,
@@ -503,6 +533,7 @@ describe('calculateAvailableSlots', () => {
 ```
 
 ### Pre-commit Hooks (Husky)
+
 ```bash
 # .husky/pre-commit
 npm run lint
@@ -514,12 +545,14 @@ npm run type-check
 ## Git Workflow & Commits
 
 ### Branch Naming
+
 - Feature: `feature/booking-form`
 - Bug fix: `fix/payment-webhook`
 - Hotfix: `hotfix/cron-job-crash`
 - Release: `release/v1.0.0`
 
 ### Commit Messages
+
 ```
 feat: Add Google Calendar sync
 fix: Handle timezone conversion in availability slots
@@ -530,6 +563,7 @@ chore: Update dependencies
 ```
 
 ### PR Process
+
 1. Create branch from `main`
 2. Make changes with descriptive commits
 3. Test locally (run tests, build, preview)
@@ -563,28 +597,33 @@ chore: Update dependencies
 ## Key Decision Records
 
 ### 1. Why BetterAuth over NextAuth.js?
+
 - Simpler setup for this use case
 - Better TypeScript support out of the box
 - Easier OAuth provider configuration
 
 ### 2. Why Vercel Cron over external cron service?
+
 - No additional infrastructure
 - Built-in to Next.js deployment
 - Simple to manage with vercel.json
 
 ### 3. Why Server Actions over pure API routes?
+
 - Type safety end-to-end
 - Reduced boilerplate
 - Easier to maintain
 - Better for forms
 
 ### 4. Why Polar over Stripe?
+
 - Simpler setup for indie developers
 - Native ZAR support
 - Lower compliance burden
 - Can migrate to Stripe later
 
 ### 5. Why Google Calendar sync (read-only)?
+
 - Therapist already manages availability there
 - Avoid duplicate entry point
 - True source of truth in Google Calendar
@@ -597,23 +636,27 @@ chore: Update dependencies
 ### Common Issues
 
 **Issue**: "Email not sending"
+
 - Check RESEND_API_KEY is valid
 - Verify RESEND_FROM_EMAIL is verified in Resend dashboard
 - Check Resend template IDs match
 
 **Issue**: "Google Calendar sync fails"
+
 - Verify GOOGLE_CLIENT_ID and SECRET are correct
 - Check refresh token hasn't expired
 - Ensure API is enabled in Google Cloud Console
 - Check scope includes calendar
 
 **Issue**: "Cron job not running"
+
 - Verify vercel.json has correct path and schedule
 - Check Vercel cron logs in dashboard
 - Ensure production deployment (not preview)
 - Verify environment variables exist in prod
 
 **Issue**: "Payment webhook not received"
+
 - Check webhook URL is correct in Polar dashboard
 - Verify webhook secret matches in env
 - Check request signature verification logic

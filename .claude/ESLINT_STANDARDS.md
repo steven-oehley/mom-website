@@ -32,7 +32,7 @@
     "@typescript-eslint/explicit-function-return-types": "off",
     "@typescript-eslint/explicit-module-boundary-types": "off",
     "@typescript-eslint/no-non-null-assertion": "warn",
-    
+
     // React
     "react/react-in-jsx-scope": "off",
     "react/prop-types": "off",
@@ -40,11 +40,11 @@
     "react/jsx-no-target-blank": "error",
     "react/jsx-key": "error",
     "react/no-unescaped-entities": "warn",
-    
+
     // React Hooks
     "react-hooks/rules-of-hooks": "error",
     "react-hooks/exhaustive-deps": "warn",
-    
+
     // General JavaScript
     "no-console": [
       "warn",
@@ -66,7 +66,7 @@
     "yoda": "error",
     "no-shadow": "off",
     "@typescript-eslint/no-shadow": "error",
-    
+
     // Next.js Specific
     "@next/next/no-html-link-for-pages": "off",
     "@next/next/no-img-element": "warn"
@@ -176,13 +176,13 @@ prisma/migrations
     "noPropertyAccessFromIndexSignature": false,
     "allowUnusedLabels": false,
     "allowUnreachableCode": false,
-    
+
     "moduleResolution": "node",
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
-    
+
     "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"]
@@ -201,25 +201,27 @@ prisma/migrations
 ### 1. Naming Conventions
 
 #### Files & Directories
+
 ```
 ✓ components/
   ✓ ui/Button.tsx           (PascalCase for components)
   ✓ booking/BookingForm.tsx (grouped in folders)
-  
+
 ✓ lib/
   ✓ utils.ts                (camelCase for utilities)
   ✓ validations/            (folder for related utilities)
-  
+
 ✓ app/
   ✓ (dashboard)/            (route groups in parentheses)
   ✓ bookings/[id]/page.tsx  (route slugs in [brackets])
-  
+
 ✗ helpers.js               (use .ts or .tsx)
 ✗ MyComponent.js           (use TypeScript)
 ✗ my-component.tsx         (use PascalCase)
 ```
 
 #### Variables & Functions
+
 ```typescript
 // Constants - UPPER_SNAKE_CASE
 const API_TIMEOUT = 5000;
@@ -245,6 +247,7 @@ enum SessionStatus {
 ### 2. Component Structure
 
 #### Function Component Template
+
 ```typescript
 'use client'; // If client component
 
@@ -261,7 +264,7 @@ interface BookingFormProps {
 
 /**
  * BookingForm allows patients to book sessions with a therapist
- * 
+ *
  * @param {string} therapistId - The therapist's unique identifier
  * @param {function} onSuccess - Callback when booking succeeds
  * @param {string} className - Additional CSS classes
@@ -295,6 +298,7 @@ export default BookingForm;
 ```
 
 #### Server Component Template
+
 ```typescript
 // app/(dashboard)/sessions/page.tsx
 // No 'use client' directive - this is a server component by default
@@ -310,7 +314,7 @@ export const metadata = {
 
 export default async function SessionsPage() {
   const session = await auth();
-  
+
   if (!session?.user) {
     notFound();
   }
@@ -374,7 +378,7 @@ export class TherapistBookingError extends Error {
     public code: string,
     message: string,
     public statusCode: number = 400,
-    public details?: Record<string, any>
+    public details?: Record<string, any>,
   ) {
     super(message);
     this.name = 'TherapistBookingError';
@@ -383,40 +387,40 @@ export class TherapistBookingError extends Error {
 }
 
 // Usage in Server Action
-'use server';
+('use server');
 
 export async function createBooking(formData: FormData) {
   try {
     // Validation
     const parsed = createBookingSchema.parse(Object.fromEntries(formData));
-    
+
     // Database operation
     const booking = await db.session.create({
       data: parsed,
     });
-    
+
     return { success: true, bookingId: booking.id };
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return { 
-        success: false, 
+      return {
+        success: false,
         error: 'Validation failed',
         details: error.errors,
       };
     }
-    
+
     if (error instanceof TherapistBookingError) {
-      return { 
-        success: false, 
+      return {
+        success: false,
         error: error.message,
         code: error.code,
       };
     }
-    
+
     // Log unexpected errors
     console.error('Unexpected error in createBooking:', error);
-    return { 
-      success: false, 
+    return {
+      success: false,
       error: 'An unexpected error occurred',
     };
   }
@@ -441,13 +445,16 @@ async function fetchUserBookings(userId: string) {
 
 // ✗ Bad - mixing Promise chains
 function fetchUserBookings(userId: string) {
-  return db.session.findMany({
-    where: { therapistId: userId },
-  }).then(bookings => {
-    return bookings;
-  }).catch(error => {
-    console.error('Failed to fetch bookings:', error);
-  });
+  return db.session
+    .findMany({
+      where: { therapistId: userId },
+    })
+    .then((bookings) => {
+      return bookings;
+    })
+    .catch((error) => {
+      console.error('Failed to fetch bookings:', error);
+    });
 }
 
 // ✗ Bad - not handling async in useEffect
@@ -458,16 +465,16 @@ useEffect(() => {
 // ✓ Good - proper async handling
 useEffect(() => {
   let mounted = true;
-  
+
   const loadData = async () => {
     const data = await fetchData();
     if (mounted) {
       setData(data);
     }
   };
-  
+
   loadData();
-  
+
   return () => {
     mounted = false;
   };
@@ -481,7 +488,7 @@ useEffect(() => {
 function useBookingForm(therapistId: string) {
   const [formData, setFormData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
-  
+
   const submit = useCallback(async () => {
     setIsLoading(true);
     try {
@@ -490,7 +497,7 @@ function useBookingForm(therapistId: string) {
       setIsLoading(false);
     }
   }, [therapistId]);
-  
+
   return { formData, setFormData, submit, isLoading };
 }
 
@@ -537,9 +544,7 @@ function getSessionDuration(session: any): any {
 }
 
 // ✓ Good - discriminated unions
-type Result<T> = 
-  | { success: true; data: T }
-  | { success: false; error: string };
+type Result<T> = { success: true; data: T } | { success: false; error: string };
 
 function handleResult<T>(result: Result<T>) {
   if (result.success) {
@@ -601,7 +606,7 @@ const sessions = await db.session.findMany({
 // ✓ Good - JSDoc for public functions
 /**
  * Calculates available booking slots for a therapist on a given date
- * 
+ *
  * @param {string} therapistId - The therapist's unique ID
  * @param {Date} date - The date to check availability
  * @param {number} durationMins - Session duration in minutes
@@ -611,7 +616,7 @@ const sessions = await db.session.findMany({
 export async function getAvailableSlots(
   therapistId: string,
   date: Date,
-  durationMins: number
+  durationMins: number,
 ): Promise<Slot[]> {
   // Implementation
 }
@@ -637,41 +642,41 @@ import { getAvailableSlots } from '@/lib/bookings';
 
 describe('getAvailableSlots', () => {
   let mockDate: Date;
-  
+
   beforeEach(() => {
     mockDate = new Date('2024-01-15T09:00:00Z');
     vi.useFakeTimers();
     vi.setSystemTime(mockDate);
   });
-  
+
   afterEach(() => {
     vi.restoreAllMocks();
   });
-  
+
   it('should return available slots for a given day', async () => {
     const slots = await getAvailableSlots('therapist-1', mockDate, 60);
-    
+
     expect(slots).toHaveLength(8); // 9-5 with 1hr slots
     expect(slots[0].startTime).toEqual(new Date('2024-01-15T09:00:00Z'));
   });
-  
+
   it('should exclude booked slots', async () => {
     // Setup: Create a booked session
     await createSession({
       therapistId: 'therapist-1',
       startTime: new Date('2024-01-15T10:00:00Z'),
     });
-    
+
     const slots = await getAvailableSlots('therapist-1', mockDate, 60);
-    
-    const bookedSlot = slots.find(s => s.startTime.getHours() === 10);
+
+    const bookedSlot = slots.find((s) => s.startTime.getHours() === 10);
     expect(bookedSlot).toBeUndefined();
   });
-  
+
   it('should throw error for non-existent therapist', async () => {
-    await expect(
-      getAvailableSlots('invalid-id', mockDate, 60)
-    ).rejects.toThrow('Therapist not found');
+    await expect(getAvailableSlots('invalid-id', mockDate, 60)).rejects.toThrow(
+      'Therapist not found',
+    );
   });
 });
 ```
@@ -691,6 +696,7 @@ describe('getAvailableSlots', () => {
 ```
 
 ### Types
+
 - `feat`: New feature
 - `fix`: Bug fix
 - `docs`: Documentation changes
@@ -730,6 +736,7 @@ Fixes #42"
 ## Pre-commit Hooks (Husky)
 
 ### Setup
+
 ```bash
 npx husky install
 npx husky add .husky/pre-commit "npx lint-staged"
@@ -737,6 +744,7 @@ npx husky add .husky/commit-msg "npm run commitlint"
 ```
 
 ### .husky/pre-commit
+
 ```bash
 #!/bin/sh
 . "$(dirname "$0")/_/husky.sh"
@@ -745,15 +753,11 @@ npx lint-staged
 ```
 
 ### .lintstagedrc.json
+
 ```json
 {
-  "*.{ts,tsx}": [
-    "eslint --fix",
-    "prettier --write"
-  ],
-  "*.{json,md,css}": [
-    "prettier --write"
-  ]
+  "*.{ts,tsx}": ["eslint --fix", "prettier --write"],
+  "*.{json,md,css}": ["prettier --write"]
 }
 ```
 
@@ -762,6 +766,7 @@ npx lint-staged
 ## Code Review Checklist
 
 **Before submitting PR:**
+
 - [ ] Code passes `npm run lint`
 - [ ] Code passes `npm run type-check`
 - [ ] Tests written and passing
@@ -774,6 +779,7 @@ npx lint-staged
 - [ ] Mobile responsive
 
 **Reviewer should check:**
+
 - [ ] Business logic correct
 - [ ] Security implications considered
 - [ ] Error messages user-friendly
@@ -800,6 +806,7 @@ npx lint-staged
 ## Debugging Tips
 
 ### Enable Debug Logging
+
 ```typescript
 // Only in development
 if (process.env.NODE_ENV === 'development') {
@@ -813,18 +820,21 @@ log('Booking created:', booking);
 ```
 
 ### Use Prisma Studio
+
 ```bash
 npx prisma studio
 # Opens http://localhost:5555 - visual DB explorer
 ```
 
 ### Check Type Errors
+
 ```bash
 npm run type-check
 # Reveals TypeScript errors without building
 ```
 
 ### Common ESLint Disable (Use Sparingly)
+
 ```typescript
 // Disable for single line
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -855,28 +865,28 @@ on: [push, pull_request]
 jobs:
   lint-and-test:
     runs-on: ubuntu-latest
-    
+
     steps:
       - uses: actions/checkout@v3
-      
+
       - name: Install Node
         uses: actions/setup-node@v3
         with:
           node-version: '18'
           cache: 'npm'
-      
+
       - name: Install dependencies
         run: npm ci
-      
+
       - name: Lint
         run: npm run lint
-      
+
       - name: Type check
         run: npm run type-check
-      
+
       - name: Build
         run: npm run build
-      
+
       - name: Tests
         run: npm test
 ```
